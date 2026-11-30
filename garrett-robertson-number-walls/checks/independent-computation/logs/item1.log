@@ -1,0 +1,7 @@
+NTT = schoolbook on 50 random pairs: OK
+f == x(1+f^2+f^4) mod x^4000000 : OK
+f == x(1-f^2)^2 mod x^4000000   : OK
+quartic alpha^4+alpha^2-T alpha+1=0 up to T^-3999997 : OK (coef of T^+1: 0)
+formula-free series solver: a_0..a_199999 compared with Lucas definition: mismatches=0 first=0  (1.0s)
+Lemma 0' carry/digit-product formula vs plain Lucas for m<20000000 : mismatches=0
+first 30 a_n: 101000201000100000202000201000

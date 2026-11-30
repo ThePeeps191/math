@@ -1,0 +1,16 @@
+largest degree of Omega_n = 3^floor((n-1)/2) and degree sum t_n checked for n=1..22 (mismatches would be listed above)
+Lemma 5(b) along Omega_24: letters=1311738120, final d=141214768240, violations=0, equality cases=2 (of which not a first occurrence of a new degree, j>=1: 0)
+equality at d_k = 1 5 
+max of g^2/(2d_k-1) over g>=3: 1.000000000000 at d_k=5 g=3
+  first letter of degree 3^0: position k+1=1, d_k=0, (9^j+1)/2=1
+  first letter of degree 3^1: position k+1=6, d_k=5, (9^j+1)/2=5
+  first letter of degree 3^2: position k+1=35, d_k=56, (9^j+1)/2=41
+  first letter of degree 3^3: position k+1=204, d_k=533, (9^j+1)/2=365
+  first letter of degree 3^4: position k+1=1189, d_k=4880, (9^j+1)/2=3281
+  first letter of degree 3^5: position k+1=6930, d_k=44165, (9^j+1)/2=29525
+  first letter of degree 3^6: position k+1=40391, d_k=398216, (9^j+1)/2=265721
+  first letter of degree 3^7: position k+1=235416, d_k=3586133, (9^j+1)/2=2391485
+  first letter of degree 3^8: position k+1=1372105, d_k=32281760, (9^j+1)/2=21523361
+  first letter of degree 3^9: position k+1=7997214, d_k=290555525, (9^j+1)/2=193710245
+  first letter of degree 3^10: position k+1=46611179, d_k=2615058776, (9^j+1)/2=1743392201
+  first letter of degree 3^11: position k+1=271669860, d_k=23535706133, (9^j+1)/2=15690529805

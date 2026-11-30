@@ -1,0 +1,6 @@
+[s_i=a_{i-0}] W_{m,m+0} == (-1)^{m(m+1)/2} H_{m+1} for m=0..400: mismatches=0 (zeros on this diagonal: 222)
+   computed 481601 wall entries (400619 zeros); Sylvester identity W^2 = W_up W_down + W_left W_right checked at 479800 points, failures=0
+   interior zero windows: 14698, non-square: 0, largest side: 243
+[s_i=a_{i-1}] W_{m,m+1} == (-1)^{m(m+1)/2} H_{m+1} for m=0..400: mismatches=0 (zeros on this diagonal: 222)
+   computed 481200 wall entries (400225 zeros); Sylvester identity W^2 = W_up W_down + W_left W_right checked at 479400 points, failures=0
+   interior zero windows: 14697, non-square: 0, largest side: 243

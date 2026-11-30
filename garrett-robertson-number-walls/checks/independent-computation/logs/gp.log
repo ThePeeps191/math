@@ -1,0 +1,8 @@
+  ***   Warning: new maximum stack size = 2000011264 (1907.359 Mbytes).
+  *** _^s: Warning: increasing stack size to 16000000.
+  *** _^s: Warning: increasing stack size to 32000000.
+PARI: Lemma 1(i),(ii), Lemma 2 deg for n=0..10; Lemma 3 for n=1..9 : failures=0
+PARI: H_N mod 3 (incl. value, not only zero/nonzero) N=1..250 vs C++ : mismatches=0
+PARI: integer Delta_N (a_n in {0,1,2}) reduced mod 3 vs H_N, N=1..150 : mismatches=0 (largest |Delta_N| has 96 digits)
+PARI: Delta_0..Delta_12 = [1, 1, 1, -1, -2, -10, 45, -126, 98, 49, 77, -176, 208]
+PARI: fixed-point iteration of f=x(1+f^2+f^4) vs a_n for n<2998 : mismatches=0

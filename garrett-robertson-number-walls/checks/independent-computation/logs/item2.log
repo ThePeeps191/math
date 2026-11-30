@@ -1,0 +1,12 @@
+3-kernel (from first 531441 terms): 7 elements; shortest comparison used for a merge: 2187 terms
+q0 (3^k=1,r=0) out=1  -> q1 q2 q0
+q1 (3^k=3,r=0) out=1  -> q1 q3 q4
+q2 (3^k=3,r=1) out=0  -> q2 q2 q2
+q3 (3^k=9,r=3) out=0  -> q2 q1 q2
+q4 (3^k=9,r=6) out=2  -> q5 q2 q4
+q5 (3^k=27,r=6) out=2  -> q5 q6 q0
+q6 (3^k=81,r=33) out=0  -> q2 q5 q2
+leading-zero (high digit) invariance: OK
+DFAO vs Lucas definition for all n < 3^18 = 387420489 : mismatches=0
+exact equivalence (product automaton, 20 reachable pairs): output disagreements=0
+Moore minimisation: 7 classes of 7 states

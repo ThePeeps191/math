@@ -1,0 +1,41 @@
+h generated up to 1000000000 from Omega_20: number of ones=20441961
+cross-check with set recursion on D_n: ones=20441961, not-in-h=0 -> OK
+agreement with dense Hankel determinants N<6001: mismatches=0
+
+cumulative number of distinct windows over depths 0..e (each is a rigorous lower bound for the kernel size of the sequence sampled)
+h         b=2  ell=64    : e0:1 e1:3 e2:7 e3:15 e4:31 e5:63 e6:127 e7:255 e8:511 e9:1023 e10:2038 e11:4001 e12:7798 e13:12936 e14:20985 e15:33645 e16:47102 e17:71023 e18:93839 e19:107996 e20:134273 e21:144826
+h         b=2  ell=256   : e0:1 e1:3 e2:7 e3:15 e4:31 e5:63 e6:127 e7:255 e8:511 e9:1023 e10:2047 e11:4095 e12:8191 e13:16382 e14:32710 e15:65456 e16:130769 e17:259321 e18:513959 e19:958168 e20:1748709 e21:3012217
+h         b=2  ell=1024  : e0:1 e1:3 e2:7 e3:15 e4:31 e5:63 e6:127 e7:255 e8:511 e9:1023 e10:2047 e11:4095 e12:8191 e13:16383 e14:32767 e15:65535 e16:131071 e17:262143 e18:524287 e19:1048575
+h         b=2  ell=4096  : e0:1 e1:3 e2:7 e3:15 e4:31 e5:63 e6:127 e7:255 e8:511 e9:1023 e10:2047 e11:4095 e12:8191 e13:16383 e14:32767 e15:65535 e16:131071 e17:262143
+h         b=3  ell=64    : e0:1 e1:3 e2:6 e3:8 e4:9 e5:9 e6:9 e7:9 e8:9 e9:9 e10:9 e11:9 e12:9 e13:9
+h         b=3  ell=256   : e0:1 e1:3 e2:6 e3:8 e4:10 e5:11 e6:11 e7:11 e8:11 e9:11 e10:11 e11:11 e12:11 e13:11
+h         b=3  ell=1024  : e0:1 e1:3 e2:6 e3:8 e4:10 e5:12 e6:13 e7:13 e8:13 e9:13 e10:13 e11:13 e12:13
+h         b=3  ell=4096  : e0:1 e1:3 e2:6 e3:8 e4:10 e5:12 e6:14 e7:15 e8:15 e9:15 e10:15 e11:15
+h         b=9  ell=64    : e0:1 e1:5 e2:8 e3:8 e4:8 e5:8 e6:8
+h         b=9  ell=256   : e0:1 e1:5 e2:8 e3:9 e4:9 e5:9 e6:9
+h         b=9  ell=1024  : e0:1 e1:5 e2:8 e3:11 e4:11 e5:11 e6:11
+h         b=9  ell=4096  : e0:1 e1:5 e2:8 e3:11 e4:12 e5:12
+h         b=27 ell=64    : e0:1 e1:6 e2:7 e3:7 e4:7
+h         b=27 ell=256   : e0:1 e1:6 e2:9 e3:9 e4:9
+h         b=27 ell=1024  : e0:1 e1:6 e2:10 e3:10 e4:10
+h         b=27 ell=4096  : e0:1 e1:6 e2:10 e3:11
+
+same, restricted to the prefix N<=10^6 on which h was verified directly from a_n by Berlekamp-Massey
+h(<=1e6)  b=2  ell=64    : e0:1 e1:3 e2:7 e3:15 e4:31 e5:63 e6:127 e7:255 e8:511 e9:1023 e10:2038 e11:4001 e12:7798 e13:12936
+h(<=1e6)  b=2  ell=256   : e0:1 e1:3 e2:7 e3:15 e4:31 e5:63 e6:127 e7:255 e8:511 e9:1023 e10:2047 e11:4095
+h(<=1e6)  b=3  ell=64    : e0:1 e1:3 e2:6 e3:8 e4:9 e5:9 e6:9 e7:9 e8:9
+h(<=1e6)  b=3  ell=256   : e0:1 e1:3 e2:6 e3:8 e4:10 e5:11 e6:11 e7:11
+h(<=1e6)  b=9  ell=64    : e0:1 e1:5 e2:8 e3:8 e4:8
+h(<=1e6)  b=9  ell=256   : e0:1 e1:5 e2:8 e3:9
+h(<=1e6)  b=27 ell=64    : e0:1 e1:6 e2:7
+h(<=1e6)  b=27 ell=256   : e0:1 e1:6 e2:9
+
+control: indicator of a_n != 0 (3-automatic)
+supp(a)   b=3  ell=64    : e0:1 e1:3 e2:4 e3:4 e4:4 e5:4 e6:4 e7:4 e8:4 e9:4 e10:4 e11:4 e12:4 e13:4
+supp(a)   b=3  ell=1024  : e0:1 e1:3 e2:4 e3:4 e4:4 e5:4 e6:4 e7:4 e8:4 e9:4 e10:4 e11:4 e12:4
+supp(a)   b=9  ell=64    : e0:1 e1:4 e2:4 e3:4 e4:4 e5:4 e6:4
+supp(a)   b=9  ell=1024  : e0:1 e1:4 e2:4 e3:4 e4:4 e5:4 e6:4
+supp(a)   b=27 ell=64    : e0:1 e1:4 e2:4 e3:4 e4:4
+supp(a)   b=27 ell=1024  : e0:1 e1:4 e2:4 e3:4 e4:4
+supp(a)   b=2  ell=64    : e0:1 e1:3 e2:5 e3:9 e4:17 e5:33 e6:65 e7:129 e8:257 e9:511 e10:1014 e11:1938 e12:3477 e13:5864 e14:7397 e15:9475 e16:12763 e17:15308 e18:18556 e19:21408 e20:24560 e21:27763
+supp(a)   b=2  ell=1024  : e0:1 e1:3 e2:5 e3:9 e4:17 e5:33 e6:65 e7:129 e8:257 e9:513 e10:1025 e11:2049 e12:4097 e13:8193 e14:16385 e15:32769 e16:65537 e17:131046 e18:261381 e19:520117

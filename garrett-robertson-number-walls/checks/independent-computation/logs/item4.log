@@ -1,0 +1,43 @@
+NTT vs schoolbook size 20000x17000: OK
+n= 0 deg q=      0 deg p=     -1  L1(i):OK L1(ii):OK L2:OK L4-identity:OK
+n= 1 deg q=      1 deg p=      0  L1(i):OK L1(ii):OK L2:OK L4-identity:OK  L3:OK H-entries:OK detH:OK (*):OK
+n= 2 deg q=      4 deg p=      3  L1(i):OK L1(ii):OK L2:OK L4-identity:OK  L3:OK H-entries:OK detH:OK (*):OK
+n= 3 deg q=     13 deg p=     12  L1(i):OK L1(ii):OK L2:OK L4-identity:OK  L3:OK H-entries:OK detH:OK (*):OK
+n= 4 deg q=     40 deg p=     39  L1(i):OK L1(ii):OK L2:OK L4-identity:OK  L3:OK H-entries:OK detH:OK (*):OK
+n= 5 deg q=    121 deg p=    120  L1(i):OK L1(ii):OK L2:OK L4-identity:OK  L3:OK H-entries:OK detH:OK (*):OK
+n= 6 deg q=    364 deg p=    363  L1(i):OK L1(ii):OK L2:OK L4-identity:OK  L3:OK H-entries:OK detH:OK (*):OK
+n= 7 deg q=   1093 deg p=   1092  L1(i):OK L1(ii):OK L2:OK L4-identity:OK  L3:OK H-entries:OK detH:OK (*):OK
+n= 8 deg q=   3280 deg p=   3279  L1(i):OK L1(ii):OK L2:OK L4-identity:OK  L3:OK H-entries:OK detH:OK (*):OK
+n= 9 deg q=   9841 deg p=   9840  L1(i):OK L1(ii):OK L2:OK L4-identity:OK  L3:OK H-entries:OK detH:OK (*):OK
+n=10 deg q=  29524 deg p=  29523  L1(i):OK L1(ii):OK L2:OK L4-identity:OK  L3:OK H-entries:OK detH:OK (*):OK
+n=11 deg q=  88573 deg p=  88572  L1(i):OK L1(ii):OK L2:OK L4-identity:OK  L3:OK H-entries:OK detH:OK (*):OK
+n=12 deg q= 265720 deg p= 265719  L1(i):OK L1(ii):OK L2:OK L4-identity:OK  L3:OK H-entries:OK detH:OK (*):OK
+n=13 deg q= 797161 deg p= 797160  L1(i):OK L1(ii):OK L2:OK L4-identity:OK
+degenerate n=0 with N_{-1}:=[[0,1],[1,0]] (not claimed by Lemma 3): N_1 reproduced: yes ; det=-1=eps_{-1}
+Lemma 4: M(Omega_0) [0 letters] == N_0 : OK ; degree sum=t_n:OK ; palindrome:yes ; prefix of next:yes
+Lemma 4: M(Omega_1) [1 letters] == N_1 : OK ; degree sum=t_n:OK ; palindrome:yes ; prefix of next:yes
+Lemma 4: M(Omega_2) [4 letters] == N_2 : OK ; degree sum=t_n:OK ; palindrome:yes ; prefix of next:yes
+Lemma 4: M(Omega_3) [11 letters] == N_3 : OK ; degree sum=t_n:OK ; palindrome:yes ; prefix of next:yes
+Lemma 4: M(Omega_4) [28 letters] == N_4 : OK ; degree sum=t_n:OK ; palindrome:yes ; prefix of next:yes
+Lemma 4: M(Omega_5) [69 letters] == N_5 : OK ; degree sum=t_n:OK ; palindrome:yes ; prefix of next:yes
+Lemma 4: M(Omega_6) [168 letters] == N_6 : OK ; degree sum=t_n:OK ; palindrome:yes ; prefix of next:yes
+Lemma 4: M(Omega_7) [407 letters] == N_7 : OK ; degree sum=t_n:OK ; palindrome:yes ; prefix of next:yes
+Lemma 4: M(Omega_8) [984 letters] == N_8 : OK ; degree sum=t_n:OK ; palindrome:yes ; prefix of next:yes
+Lemma 4: M(Omega_9) [2377 letters] == N_9 : OK ; degree sum=t_n:OK ; palindrome:yes ; prefix of next:yes
+Lemma 4: M(Omega_10) [5740 letters] == N_10 : OK ; degree sum=t_n:OK ; palindrome:yes ; prefix of next:yes
+Lemma 4: M(Omega_11) [13859 letters] == N_11 : OK ; degree sum=t_n:OK ; palindrome:yes ; prefix of next:yes
+raw series: deg||q_0 alpha|| = -1 (expected -1), polynomial part == p_n: yes -> OK
+raw series: deg||q_1 alpha|| = -2 (expected -2), polynomial part == p_n: yes -> OK
+raw series: deg||q_2 alpha|| = -5 (expected -5), polynomial part == p_n: yes -> OK
+raw series: deg||q_3 alpha|| = -14 (expected -14), polynomial part == p_n: yes -> OK
+raw series: deg||q_4 alpha|| = -41 (expected -41), polynomial part == p_n: yes -> OK
+raw series: deg||q_5 alpha|| = -122 (expected -122), polynomial part == p_n: yes -> OK
+raw series: deg||q_6 alpha|| = -365 (expected -365), polynomial part == p_n: yes -> OK
+raw series: deg||q_7 alpha|| = -1094 (expected -1094), polynomial part == p_n: yes -> OK
+raw series: deg||q_8 alpha|| = -3281 (expected -3281), polynomial part == p_n: yes -> OK
+raw series: deg||q_9 alpha|| = -9842 (expected -9842), polynomial part == p_n: yes -> OK
+raw series: deg||q_10 alpha|| = -29525 (expected -29525), polynomial part == p_n: yes -> OK
+raw series: deg||q_11 alpha|| = -88574 (expected -88574), polynomial part == p_n: yes -> OK
+raw series: deg||q_12 alpha|| = -265721 (expected -265721), polynomial part == p_n: yes -> OK
+raw series: deg||q_13 alpha|| = -797162 (expected -797162), polynomial part == p_n: yes -> OK
+ITEM4 overall: ALL OK

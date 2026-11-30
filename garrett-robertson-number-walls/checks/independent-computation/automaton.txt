@@ -1,0 +1,12 @@
+DFAO for a_n over {0,1,2}=F_3. Input: base-3 digits of n, LEAST significant digit first. Start state q0.
+After all digits are read, a_n = out(state). Trailing high-order zeros do not change the output.
+Each state q represents the 3-kernel element n -> a_{3^k n + r}.
+
+state  (3^k, r)      out   d=0   d=1   d=2
+q0     (1,0)         1     q1    q2    q0  
+q1     (3,0)         1     q1    q3    q4  
+q2     (3,1)         0     q2    q2    q2  
+q3     (9,3)         0     q2    q1    q2  
+q4     (9,6)         2     q5    q2    q4  
+q5     (27,6)        2     q5    q6    q0  
+q6     (81,33)       0     q2    q5    q2  

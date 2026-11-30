@@ -1,0 +1,5 @@
+det self-test (3000 random matrices, 1886 singular): mismatches=0
+Hankel N=0..2000: nonzero count=542, |D cap [0,N]|=542, mismatches between {H_N != 0} and D: 0
+H_0..H_40 (as 0,+1,-1): 1 1 1 -1 1 -1 0 0 -1 1 -1 1 1 1 1 0 0 -1 0 0 1 0 0 1 0 0 1 -1 1 -1 -1 -1 -1 0 0 1 1 1 1 -1 1 
+D up to 120: 0 1 2 3 4 5 8 9 10 11 12 13 14 17 20 23 26 27 28 29 30 31 32 35 36 37 38 39 40 41 44 47 50 53 56 65 68 71 74 77 80 81 82 83 84 85 86 89 90 91 92 93 94 95 98 101 104 107 108 109 110 111 112 113 116 117 118 119 120 
+longest zero run of H up to 2000: length 26 ending at N=559

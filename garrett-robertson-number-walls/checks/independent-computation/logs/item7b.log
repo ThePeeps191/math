@@ -1,0 +1,47 @@
+b=3 ell=64     depths 0..12 cumulative: 1 3 6 8 9 9 9 9 9 9 9 9 9
+b=3 ell=256    depths 0..12 cumulative: 1 3 6 8 10 11 11 11 11 11 11 11 11
+b=3 ell=1024   depths 0..12 cumulative: 1 3 6 8 10 12 13 13 13 13 13 13 13
+b=3 ell=4096   depths 0..12 cumulative: 1 3 6 8 10 12 14 15 15 15 15 15 15
+b=3 ell=16384  depths 0..11 cumulative: 1 3 6 8 10 12 14 16 18 19 19 19
+  representatives (e, r) and, for each, the smallest window length separating it from every earlier one:
+    (e= 0, r=      0)  r-t_e=+0  2r-3^e=-1  first separating index vs closest earlier (e=-1,r=0): n=-1
+    (e= 1, r=      0)  r-t_e=-1  2r-3^e=-3  first separating index vs closest earlier (e=0,r=0): n=2
+    (e= 1, r=      2)  r-t_e=+1  2r-3^e=+1  first separating index vs closest earlier (e=0,r=0): n=6
+    (e= 2, r=      2)  r-t_e=-2  2r-3^e=-5  first separating index vs closest earlier (e=1,r=2): n=19
+    (e= 2, r=      5)  r-t_e=+1  2r-3^e=+1  first separating index vs closest earlier (e=0,r=0): n=7
+    (e= 2, r=      6)  r-t_e=+2  2r-3^e=+3  first separating index vs closest earlier (e=0,r=0): n=0
+    (e= 3, r=      2)  r-t_e=-11  2r-3^e=-23  first separating index vs closest earlier (e=2,r=2): n=20
+    (e= 3, r=     20)  r-t_e=+7  2r-3^e=+13  first separating index vs closest earlier (e=2,r=2): n=60
+    (e= 4, r=     20)  r-t_e=-20  2r-3^e=-41  first separating index vs closest earlier (e=3,r=20): n=181
+    (e= 4, r=     47)  r-t_e=+7  2r-3^e=+13  first separating index vs closest earlier (e=2,r=2): n=61
+    (e= 5, r=     20)  r-t_e=-101  2r-3^e=-203  first separating index vs closest earlier (e=4,r=20): n=182
+    (e= 5, r=    182)  r-t_e=+61  2r-3^e=+121  first separating index vs closest earlier (e=4,r=20): n=546
+    (e= 6, r=    182)  r-t_e=-182  2r-3^e=-365  first separating index vs closest earlier (e=5,r=182): n=1639
+    (e= 6, r=    425)  r-t_e=+61  2r-3^e=+121  first separating index vs closest earlier (e=4,r=20): n=547
+    (e= 7, r=    182)  r-t_e=-911  2r-3^e=-1823  first separating index vs closest earlier (e=6,r=182): n=1640
+    (e= 7, r=   1640)  r-t_e=+547  2r-3^e=+1093  first separating index vs closest earlier (e=6,r=182): n=4920
+    (e= 8, r=   1640)  r-t_e=-1640  2r-3^e=-3281  first separating index vs closest earlier (e=7,r=1640): n=14761
+    (e= 8, r=   3827)  r-t_e=+547  2r-3^e=+1093  first separating index vs closest earlier (e=6,r=182): n=4921
+    (e= 9, r=   1640)  r-t_e=-8201  2r-3^e=-16403  first separating index vs closest earlier (e=8,r=1640): n=14762
+b=3 ell=65536  depths 0..9 cumulative: 1 3 6 8 10 12 14 16 18 20
+  representatives (e, r) and, for each, the smallest window length separating it from every earlier one:
+    (e= 0, r=      0)  r-t_e=+0  2r-3^e=-1  first separating index vs closest earlier (e=-1,r=0): n=-1
+    (e= 1, r=      0)  r-t_e=-1  2r-3^e=-3  first separating index vs closest earlier (e=0,r=0): n=2
+    (e= 1, r=      2)  r-t_e=+1  2r-3^e=+1  first separating index vs closest earlier (e=0,r=0): n=6
+    (e= 2, r=      2)  r-t_e=-2  2r-3^e=-5  first separating index vs closest earlier (e=1,r=2): n=19
+    (e= 2, r=      5)  r-t_e=+1  2r-3^e=+1  first separating index vs closest earlier (e=0,r=0): n=7
+    (e= 2, r=      6)  r-t_e=+2  2r-3^e=+3  first separating index vs closest earlier (e=0,r=0): n=0
+    (e= 3, r=      2)  r-t_e=-11  2r-3^e=-23  first separating index vs closest earlier (e=2,r=2): n=20
+    (e= 3, r=     20)  r-t_e=+7  2r-3^e=+13  first separating index vs closest earlier (e=2,r=2): n=60
+    (e= 4, r=     20)  r-t_e=-20  2r-3^e=-41  first separating index vs closest earlier (e=3,r=20): n=181
+    (e= 4, r=     47)  r-t_e=+7  2r-3^e=+13  first separating index vs closest earlier (e=2,r=2): n=61
+    (e= 5, r=     20)  r-t_e=-101  2r-3^e=-203  first separating index vs closest earlier (e=4,r=20): n=182
+    (e= 5, r=    182)  r-t_e=+61  2r-3^e=+121  first separating index vs closest earlier (e=4,r=20): n=546
+    (e= 6, r=    182)  r-t_e=-182  2r-3^e=-365  first separating index vs closest earlier (e=5,r=182): n=1639
+    (e= 6, r=    425)  r-t_e=+61  2r-3^e=+121  first separating index vs closest earlier (e=4,r=20): n=547
+    (e= 7, r=    182)  r-t_e=-911  2r-3^e=-1823  first separating index vs closest earlier (e=6,r=182): n=1640
+    (e= 7, r=   1640)  r-t_e=+547  2r-3^e=+1093  first separating index vs closest earlier (e=6,r=182): n=4920
+    (e= 8, r=   1640)  r-t_e=-1640  2r-3^e=-3281  first separating index vs closest earlier (e=7,r=1640): n=14761
+    (e= 8, r=   3827)  r-t_e=+547  2r-3^e=+1093  first separating index vs closest earlier (e=6,r=182): n=4921
+    (e= 9, r=   1640)  r-t_e=-8201  2r-3^e=-16403  first separating index vs closest earlier (e=8,r=1640): n=14762
+    (e= 9, r=  14762)  r-t_e=+4921  2r-3^e=+9841  first separating index vs closest earlier (e=8,r=1640): n=44286

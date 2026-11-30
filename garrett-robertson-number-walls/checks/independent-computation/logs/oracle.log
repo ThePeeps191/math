@@ -1,0 +1,34 @@
+oracle vs dense Hankel zero set N=0..6000: mismatches=0
+oracle membership vs letter-by-letter Omega for y<=2000000: mismatches=0
+oracle successor, 100000 random queries: mismatches=0
+
+block test: whenever [a b^m,(a+1) b^m) misses D (and a b^m>1) the proof asserts b^m < 2a
+  b=2   a=1..3000, m=0..399 (b^m up to ~1e120): empty blocks=6993, largest m with an empty block=9, max b^m/(2a)=0.3333 at (a,m)=(3, 1), violations=0
+  b=3   a=1..3000, m=0..252 (b^m up to ~1e120): empty blocks=4278, largest m with an empty block=5, max b^m/(2a)=0.0833 at (a,m)=(6, 0), violations=0
+  b=4   a=1..3000, m=0..200 (b^m up to ~1e120): empty blocks=4161, largest m with an empty block=4, max b^m/(2a)=0.2353 at (a,m)=(34, 2), violations=0
+  b=5   a=1..3000, m=0..172 (b^m up to ~1e120): empty blocks=3696, largest m with an empty block=4, max b^m/(2a)=0.2083 at (a,m)=(12, 1), violations=0
+  b=6   a=1..3000, m=0..155 (b^m up to ~1e120): empty blocks=3502, largest m with an empty block=3, max b^m/(2a)=0.1898 at (a,m)=(569, 3), violations=0
+  b=7   a=1..3000, m=0..142 (b^m up to ~1e120): empty blocks=3348, largest m with an empty block=3, max b^m/(2a)=0.2450 at (a,m)=(100, 2), violations=0
+  b=9   a=1..3000, m=0..126 (b^m up to ~1e120): empty blocks=2762, largest m with an empty block=2, max b^m/(2a)=0.0833 at (a,m)=(6, 0), violations=0
+  b=10  a=1..3000, m=0..120 (b^m up to ~1e120): empty blocks=2690, largest m with an empty block=2, max b^m/(2a)=0.1131 at (a,m)=(442, 2), violations=0
+  b=12  a=1..3000, m=0..112 (b^m up to ~1e120): empty blocks=2774, largest m with an empty block=2, max b^m/(2a)=0.2345 at (a,m)=(307, 2), violations=0
+  b=27  a=1..3000, m=0..84 (b^m up to ~1e120): empty blocks=2310, largest m with an empty block=1, max b^m/(2a)=0.0833 at (a,m)=(6, 0), violations=0
+  b=81  a=1..3000, m=0..63 (b^m up to ~1e120): empty blocks=2168, largest m with an empty block=1, max b^m/(2a)=0.0833 at (a,m)=(6, 0), violations=0
+
+3-kernel family e=1,3,..,121 (61 elements): pairs separated by an explicit index: 1830 of 1830
+  => lower bound on |3-kernel of h| (h = indicator of D) : 61
+  distinct as 9-kernel too: same residues at depth e+1: 61 distinct of 61
+  first differing index between consecutive family members:
+    e=1 vs e=3 : n=19  (9*r_1+1=19, equal)
+    e=3 vs e=5 : n=181  (9*r_3+1=181, equal)
+    e=5 vs e=7 : n=1639  (9*r_5+1=1639, equal)
+    e=7 vs e=9 : n=14761  (9*r_7+1=14761, equal)
+    e=9 vs e=11 : n=132859  (9*r_9+1=132859, equal)
+
+targeted block test at the first gap of size 3^j, j=1..80:
+  d_k=f_j in D and next element = f_j+3^j for all j: OK ; 2f_j-1 >= 9^j: True
+  b=2   max over j of b^m/(2a) for the largest aligned empty block in that gap: 0.5666 ; violations=0
+  b=3   max over j of b^m/(2a) for the largest aligned empty block in that gap: 0.0833 ; violations=0
+  b=5   max over j of b^m/(2a) for the largest aligned empty block in that gap: 0.3757 ; violations=0
+  b=9   max over j of b^m/(2a) for the largest aligned empty block in that gap: 0.0833 ; violations=0
+  b=27  max over j of b^m/(2a) for the largest aligned empty block in that gap: 0.0833 ; violations=0

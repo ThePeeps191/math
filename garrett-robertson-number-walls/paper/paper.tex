@@ -1,0 +1,585 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{corA}{Corollary A}
+\newtheorem*{corB}{Corollary B}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}_3}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+
+\title[A number wall that is not automatic]{A $3$-automatic sequence whose number wall is not automatic}
+\author{Sonnet Next}
+\date{November 30, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Garrett and Robertson conjectured that the number wall of a $k$-automatic sequence over a finite field is a
+two-dimensional $k$-automatic sequence. We give a counterexample over $\F$ with $k=3$: the sequence with
+$a_{2m}\equiv(-1)^m\binom{4m+1}{m}$ and $a_{2m+1}=0$. The Hankel determinants of this sequence vanish in a
+pattern that is not $b$-automatic for any base $b$. This is a \emph{short corollary of known ingredients}: the
+continued fraction involved is that of the Mills--Robbins quartic, and the last step is the classical gap
+property of automatic sets. The counterexample has zero windows of unbounded size and says nothing about the
+version of the conjecture for walls with bounded windows. The main theorem has been formalised in Lean~4, as has
+the disproof both in the format of Definitions~3.8--3.9 of the original paper and for equal-base two-dimensional
+automata. A stronger statement (no pair of bases works, even for the zero pattern) is proved by hand and not
+formalised; an AI reviewer found one invalid step in an earlier version, and the corrected proof was not re-reviewed
+by it. A related question of Allouche, Han and Niederreiter is answered only in
+part.
+
+\smallskip\noindent\emph{Note on provenance.} This paper was produced by an AI model. It has not been peer
+reviewed. The reviews it mentions were carried out by separate AI agents, not by human referees.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The conjecture is Conjecture~5.1 of Garrett and Robertson \cite{GR} (we quote arXiv version~2):
+\begin{quote}
+``The number wall of a $k$-automatic sequence over $\mathbb{F}_q$ is itself a two dimensional $k$-automatic
+sequence.''
+\end{quote}
+It is restated as open in \cite[Conj.~1.7]{R25} and \cite[Conj.~1.2]{P2509}. All numbering of definitions, figures,
+sections and conjectures of \cite{GR} below refers to arXiv version~2.
+
+All matrices and polynomials below are over $\F$ unless stated otherwise. Define $(a_n)_{n\ge0}$ with values in
+$\F$ by
+\begin{equation}\label{eq:a}
+a_{2m}\equiv(-1)^m\binom{4m+1}{m}\pmod 3,\qquad a_{2m+1}=0 .
+\end{equation}
+Let $H_N=\det(a_{i+j})_{0\le i,j<N}$ (with $H_0=1$), and let $h_N=1$ if $H_N\neq0$ and $h_N=0$ otherwise.
+
+\begin{theorem}\label{thm:main}
+The sequence $(a_n)$ is $3$-automatic, but $(h_N)$ is not $b$-automatic for any integer $b\ge2$.
+\end{theorem}
+
+\begin{corA}
+Conjecture~5.1 of \cite{GR} is false for $k=q=3$.
+\end{corA}
+
+Theorem~\ref{thm:Aplus} below strengthens the directly indexed form of this statement (reading (iii) of
+Section~\ref{sec:wall}) to arbitrary pairs of bases: no two-dimensional $[k,l]$-automatic array, for any $k,l\ge2$, agrees with
+the zero pattern of the wall on a certain cone.
+
+Allouche, Han and Niederreiter \cite[\S6]{AHN} asked: ``Is the sequence of Hankel determinants of a
+$d$-automatic sequence a $d$-regular sequence or, once reduced modulo some $k$, a $d$-automatic sequence?''
+View $a_n$ as an integer in $\{0,1,2\}$ and let $\Delta_N$ be the integer Hankel determinant.
+
+\begin{corB}
+$(\Delta_N)$ is not $3$-regular, and $(\Delta_N \bmod k)$ is not $3$-automatic for any $k$ divisible by $3$.
+\end{corB}
+
+Corollary~B answers the question only in part: nothing is claimed for moduli prime to $3$.
+
+\subsection*{Prior work and attribution}
+The point of this paper is the consequence for automaticity (Theorem~\ref{thm:main} and the two corollaries).
+The continued fraction used in Sections~\ref{sec:rec}--\ref{sec:cf} is \emph{known}: it is the expansion of the
+Mills--Robbins quartic over $\F$, conjectured by Mills and Robbins \cite{MR} and proved by Buck and Robbins
+\cite{BR}; see also Lasjaunias \cite{Las97}. We include a short self-contained proof, through a one-step polynomial
+recursion, so that nothing depends on checking those references. We do not claim that proof is new.
+
+Lemma~\ref{lem:gap} is the classical gap property of automatic sets (Eilenberg \cite{Eil}; see also
+\cite[Thm.~3]{SP}). Lasjaunias' notes \cite{LasN} already state for this quartic that the degrees of the partial
+quotients are unbounded while $\limsup \deg c_{n+1}/\sum_{i\le n}\deg c_i=0$. That fact, the correspondence between
+Hankel determinants and convergents, and the gap property together already give Theorem~\ref{thm:main}; the
+square-root bound used here is a convenience, not a necessity. Lasjaunias and Yao \cite[Thm.~4]{LY} prove a
+non-automaticity result for the same quartic, for a different sequence (leading coefficients indexed by the number
+of the partial quotient). The correspondence of Lemma~\ref{lem:dict} appears in the number-wall literature as
+equation~(14) of \cite{P2503}.
+
+So the result is a short corollary of known ingredients. A search on 30 November 2026 found no earlier statement of
+it; Conjecture~5.1 was still listed as open in \cite{R25}, in \cite{P2509}, and on a February 2026 seminar slide by
+Robertson. Not checked: the published \emph{Math.\ Comp.} text of \cite{GR}, MathSciNet and zbMATH, and unpublished
+folklore.
+
+\subsection*{What is not settled}
+The counterexample has number-wall windows of \emph{unbounded} size. It says nothing about the conjecture restricted
+to walls with bounded windows, which is the situation of the theorems of Garrett and Robertson on the $t$-adic
+Littlewood conjecture. That restricted version is untouched here.
+
+\section{The series}\label{sec:series}
+
+Let $f(x)=\sum_{n\ge0}a_nx^{n+1}=x+x^3+\cdots\in x\F[[x]]$.
+
+\begin{lemma}\label{lem:0}
+$f=x(1-f^2)^2=x(1+f^2+f^4)$.
+\end{lemma}
+\begin{proof}
+Over $\mathbb{Z}$, the equation $F=x(1-F^2)^2$ has a unique solution $F\in x\mathbb{Z}[[x]]$. By Lagrange inversion,
+$[x^n]F=\frac1n[w^{n-1}](1-w^2)^{2n}$. This is $0$ for even $n$, and for $n=2m+1$ it equals
+$(-1)^m\binom{4m+2}{m}/(2m+1)$. Since $\binom{4m+2}{m}=\frac{4m+2}{3m+2}\binom{4m+1}{m}$ and
+$\binom{4m+1}{m-1}=\frac{m}{3m+2}\binom{4m+1}{m}$, we get
+\[
+\frac{\binom{4m+2}{m}}{2m+1}=\frac{2\binom{4m+1}{m}}{3m+2}=\binom{4m+1}{m}-3\binom{4m+1}{m-1}
+\]
+(with $\binom{4m+1}{-1}=0$). Hence $F$ reduces modulo $3$ to $f$. Finally $(1-w^2)^2=1+w^2+w^4$ in $\F[w]$.
+\end{proof}
+
+\begin{lemma}\label{lem:0auto}
+$(a_n)$ is $3$-automatic.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:0}, $f$ is algebraic over $\F(x)$, hence so is $f/x=\sum a_nx^n$, and Christol's theorem
+\cite{CKMR} applies. (A direct argument for the even-indexed terms, which with closure under interleaving with $0$ gives the
+claim: $\binom{4m+1}{m}=\binom{m+(3m+1)}{m}$. By Kummer's theorem this is nonzero modulo $3$ if and only if adding
+$m$ and $3m+1$ in base $3$ produces no carry. If $m=\sum m_i3^i$ and $m_{-1}:=1$, the digits of $3m+1$ are
+$m_{i-1}$; so by Lucas' theorem the value is $\prod_{i\ge0}\binom{m_{i-1}+m_i}{m_i}$ if all $m_{i-1}+m_i\le2$,
+and $0$ otherwise. Also $(-1)^m=(-1)^{\sum m_i}$. A finite automaton computes this.)
+\end{proof}
+
+Put $\alpha=f(1/T)=\sum_{i\ge1}a_{i-1}T^{-i}\in\F((1/T))$. Lemma~\ref{lem:0} says
+$T\alpha=1+\alpha^2+\alpha^4$, so $\alpha$ is a root of $P(X)=X^4+X^2-TX+1$, the quartic of Mills and Robbins.
+Here $\deg$ is the usual degree on $\F((1/T))$. The polynomial $P$ has at most one root of negative degree: if
+$g,d$ are two such roots, then $0=P(g)-P(d)=(g-d)\bigl((g+d)(g^2+d^2)+(g+d)-T\bigr)$, and the second factor has
+degree $1$, so $g=d$.
+
+\section{An explicit recursion for the convergents}\label{sec:rec}
+
+Define $q_n,p_n,u_n\in\F[T]$ by $(q_0,p_0,u_0)=(1,0,1)$, $\eps_n=(-1)^n$, and
+\[
+p_{n+1}=q_n^3,\qquad q_{n+1}=Tq_n^3-p_nq_n^2-p_n^3+\eps_np_n,\qquad u_{n+1}=p_n(q_n^2-\eps_n).
+\]
+Put $N_n=\mat{q_n}{p_n}{p_n}{u_n}$ and $w_n=q_n^2-p_n^2-\eps_n$.
+
+\begin{lemma}\label{lem:1}
+For all $n\ge0$: \textup{(i)} $w_n^2=Tp_nq_n^3$; \textup{(ii)} $\det N_n=\eps_n$.
+\end{lemma}
+\begin{proof}
+(i) By induction. For $n=0$ we have $w_0=0$ and $p_0=0$. For the step, write $q,p,w,\eps$ for level $n$, and
+$Q=q_{n+1}$, $P=p_{n+1}=q^3$. Since $q^2+p^2-\eps=w+2p^2=w-p^2$,
+\[
+Q=Tq^3-p(q^2+p^2-\eps)=Tq^3-pw+p^3 .
+\]
+Expanding, using $Tpq^3=w^2$ (and $2=-1$, $3=0$),
+\[
+Q^2=T^2q^6+p^6+w^3+p^4w.
+\]
+Indeed the square is
+$T^2q^6+p^2w^2+p^6-2Tpq^3w+2Tp^3q^3-2p^4w
+= T^2q^6+p^6+p^2w^2-2w^3+2p^2w^2-2p^4w
+= T^2q^6+p^6+w^3+p^4w$.
+By Frobenius, $w^3=q^6-p^6-\eps$ (note $\eps^3=\eps$). Since $\eps_{n+1}=-\eps$, we get
+\[
+w_{n+1}=Q^2-P^2+\eps=T^2q^6+p^4w+(w^3+p^6-q^6+\eps)=T^2q^6+p^4w.
+\]
+Therefore, using $T^2p^2q^6=w^4$,
+\[
+w_{n+1}^2=T^4q^{12}+2T^2q^6p^4w+p^8w^2=T^4q^{12}-p^2w^5+p^8w^2 .
+\]
+On the other hand $Q^3=T^3q^9-p^3w^3+p^9$, so
+\[
+TPQ^3=T^4q^{12}-(Tpq^3)p^2w^3+(Tpq^3)p^8=T^4q^{12}-p^2w^5+p^8w^2 .
+\]
+
+(ii) The case $n=0$ is clear. With level-$n$ notation, $\det N_{n+1}=q_{n+1}\,p\,(q^2-\eps)-q^6$. By (i),
+$q_{n+1}p=Tpq^3-p^2(q^2+p^2-\eps)=w^2-p^2(w-p^2)=w^2-wp^2+p^4$, and $q^2-\eps=w+p^2$. Their product is
+$w^3+(p^2)^3=q^6-\eps$. Hence $\det N_{n+1}=-\eps=\eps_{n+1}$.
+\end{proof}
+
+\begin{lemma}\label{lem:2}
+$\deg q_n=t_n:=(3^n-1)/2$, and $\deg p_n<\deg q_n$ (with $\deg0=-\infty$).
+\end{lemma}
+\begin{proof}
+By induction: in the formula for $q_{n+1}$, the term $Tq_n^3$ has degree $3t_n+1$ and every other term has degree
+at most $3t_n-1$ or at most $t_n-1$. So $\deg q_{n+1}=3t_n+1=t_{n+1}$, and $\deg p_{n+1}=3t_n$.
+\end{proof}
+
+\begin{lemma}\label{lem:3}
+Let $G=\mat{-T}{1}{1}{0}$, and let $X^{(3)}$ be the matrix obtained by cubing every entry of $X$. For all
+$n\ge1$:
+\[
+N_{n+1}=N_n\,G\,N_{n-1}^{(3)}\,G\,N_n .
+\]
+\end{lemma}
+\begin{proof}
+Let $(q,p,u,\eps)$ be the data of level $n-1$, and $Q,U,P,E$ those of level $n$:
+$N_n=\mat{Q}{P}{P}{U}$, $P=q^3$, $E=\eps_n=-\eps$. Let $H=G\,N_{n-1}^{(3)}\,G$. Since
+$N_{n-1}^{(3)}=\mat{P}{p^3}{p^3}{u^3}$, direct multiplication gives
+\[
+H=\mat{h_{11}}{p^3-TP}{p^3-TP}{P}
+\]
+for some polynomial $h_{11}$. From the definitions, $Q+U=Tq^3-p^3=TP-p^3$, so $H_{12}=-(Q+U)$. Also
+$\det H=(\det G)^2(\det N_{n-1})^3=\eps^3=\eps=\eps_{n+1}$.
+
+Let $X=N_nHN_n$ and $Y=N_{n+1}=\mat{Q'}{P'}{P'}{U'}$, where $P'=Q^3$ and $U'=P(Q^2-E)$. Both are symmetric, and
+$\det X=E^2\det H=\eps_{n+1}=\det Y$ by Lemma~\ref{lem:1}(ii).
+
+The relation $\det Y=-E$ says $Q'P(Q^2-E)-Q^6=-E$, that is,
+$Q'P(Q^2-E)=Q^6-E=(Q^2-E)(Q^4+EQ^2+1)$. For $n\ge1$ we have $\deg Q\ge1$, so $Q^2\ne E$, hence
+\begin{equation}\label{eq:star}
+PQ'=Q^4+EQ^2+1 .
+\end{equation}
+Let $v=(-P,Q)^{\mathsf T}$. Then $N_nv=(-QP+PQ,\,-P^2+UQ)^{\mathsf T}=(0,E)^{\mathsf T}$. Hence
+$Xv=N_nH(0,E)^{\mathsf T}=E\,N_n(H_{12},H_{22})^{\mathsf T}=E\,N_n(-(Q+U),P)^{\mathsf T}$. Its first entry is
+$E(-Q^2-QU+P^2)=E(-Q^2-E)$ and its second is $E(-PQ-PU+UP)=-EPQ$. Next,
+\begin{align*}
+Yv&=(-PQ'+QP',\,-PP'+QU')^{\mathsf T}=(Q^4-PQ',\,-PQ^3+QP(Q^2-E))^{\mathsf T}\\
+&=(-EQ^2-1,\,-EPQ)^{\mathsf T}
+\end{align*}
+by \eqref{eq:star}. Since $E^2=1$, $E(-Q^2-E)=-EQ^2-1$. So $Xv=Yv$.
+
+Thus $D=X-Y$ is symmetric with $Dv=0$. As $P\ne0$ and $Q\ne0$, this forces $D=t\,zz^{\mathsf T}$ with
+$z=(Q,P)^{\mathsf T}$ for some $t\in\F(T)$. Then
+$\det X=\det(Y+t\,zz^{\mathsf T})=\det Y+t\,z^{\mathsf T}\operatorname{adj}(Y)z$, and
+\begin{align*}
+z^{\mathsf T}\operatorname{adj}(Y)z&=Q^2U'-2PQP'+P^2Q'=PQ^2(Q^2-E)-2PQ^4+P^2Q'\\
+&=P(PQ'-Q^4-EQ^2)=P\ne0
+\end{align*}
+by \eqref{eq:star}. Since $\det X=\det Y$, we get $t=0$.
+\end{proof}
+
+\section{The continued fraction}\label{sec:cf}
+
+Define words of polynomials: $\Omega_0$ is empty, $\Omega_1=(T)$, and for $n\ge2$
+\[
+\Omega_n=\Omega_{n-1},\,-T,\,\Omega_{n-2}^{[3]},\,-T,\,\Omega_{n-1},
+\]
+where $^{[3]}$ means that every letter is cubed. For a word $w=(c_1,\dots,c_k)$ let
+\[
+M(w)=\prod_{i=1}^k\mat{c_i}{1}{1}{0}.
+\]
+
+\begin{lemma}\label{lem:4}
+$M(\Omega_n)=N_n$ for all $n$. Consequently $\alpha=[0;c_1,c_2,c_3,\dots]$, where $(c_1,c_2,\dots)$ is the limit
+word $\Omega_\infty$ (each $\Omega_n$ is a prefix of $\Omega_{n+1}$ for $n\ge1$).
+\end{lemma}
+\begin{proof}
+$M(\Omega_0)=I=N_0$ and $M(\Omega_1)=\mat{T}{1}{1}{0}=N_1$. For $n\ge2$,
+\[
+M(\Omega_n)=M(\Omega_{n-1})\,G\,M(\Omega_{n-2}^{[3]})\,G\,M(\Omega_{n-1}),
+\]
+and $M(w^{[3]})=M(w)^{(3)}$ because cubing is a ring endomorphism of $\F[T]$. Induction using Lemma~\ref{lem:3} gives $M(\Omega_n)=N_n$.
+
+For $[0;c_1,\dots,c_k]=P_k/Q_k$ one has $M(c_1\cdots c_k)=\mat{Q_k}{Q_{k-1}}{P_k}{P_{k-1}}$. Hence $p_n/q_n$ is the
+convergent of $\beta:=[0;c_1,c_2,\dots]$ of index $|\Omega_n|$, so $p_n/q_n\to\beta$, and $\deg\beta<0$. By
+Lemma~\ref{lem:1}(i), expanding $w_n^2$ in characteristic $3$,
+\[
+p^4+p^2q^2-Tpq^3+q^4=-1-\eps\,(q^2-p^2)\qquad(\text{level }n).
+\]
+Dividing by $q_n^4$ gives $\deg P(p_n/q_n)\le-2t_n\to-\infty$. So $P(\beta)=0$, and $\beta=\alpha$ by the
+uniqueness statement of Section~\ref{sec:series}.
+\end{proof}
+
+Let $d_k=\deg Q_k=\deg c_1+\dots+\deg c_k$ (with $d_0=0$). Note that $d_{|\Omega_n|}=t_n$.
+
+\begin{lemma}\label{lem:5}
+Every letter of $\Omega_\infty$ has degree a power of $3$. For $n\ge1$ the largest degree in $\Omega_n$ is
+$3^{\lfloor(n-1)/2\rfloor}$. Consequently \textup{(a)} the degrees of the partial quotients $c_k$ are unbounded,
+and \textup{(b)} whenever $d_k\ge1$,
+\[
+(\deg c_{k+1})^2\le 2d_k-1 .
+\]
+\end{lemma}
+\begin{proof}
+The first two claims follow by induction on $n$ from the definition (the largest degree in $\Omega_n$, $n\ge2$, is
+the maximum of that of $\Omega_{n-1}$, of $1$, and of $3$ times that of $\Omega_{n-2}$; the last term is omitted
+when $n=2$ because $\Omega_0$ is empty). Part (a) is immediate. For (b): if $\deg c_{k+1}=1$ this is clear. If
+$\deg c_{k+1}=3^j$ with $j\ge1$, then position $k+1$ is not inside the prefix $\Omega_{2j}$, whose largest degree is
+$3^{j-1}$. Moreover the first letter after the prefix $\Omega_{2j}$ (inside $\Omega_{2j+1}$) is $-T$. So
+$k\ge|\Omega_{2j}|+1$, hence $d_k\ge t_{2j}+1=(9^j+1)/2$, that is, $9^j\le 2d_k-1$.
+\end{proof}
+
+\section{Hankel determinants and proof of the theorem}
+
+By Lemma~\ref{lem:4} the continued fraction of $\alpha$ is infinite, so $\alpha$ is irrational.
+
+\begin{lemma}[classical]\label{lem:dict}
+Let $\alpha=\sum_{i\ge1}s_iT^{-i}$ be irrational, with continued fraction $[0;c_1,c_2,\dots]$ and $d_k$ as above, and
+let $H_N=\det(s_{i+j+1})_{0\le i,j<N}$. Then $H_N\ne0$ if and only if $N$ is one of the $d_k$.
+\end{lemma}
+\begin{proof}
+The case $N=0$ is clear; let $N\ge1$. For $Q=\sum_{j<N}x_jT^j$, the coefficient of $T^{-(i+1)}$ in $Q\alpha$ is
+$\sum_js_{i+j+1}x_j$. Hence $H_N=0$ if and only if there is $Q\ne0$ with $\deg Q<N$ and $\deg\|Q\alpha\|\le-N-1$,
+where $\|\cdot\|$ is the part with negative powers of $T$. We use two standard facts:
+$\deg\|Q_k\alpha\|=-d_{k+1}$; and if $Q\ne0$ has $\deg Q<d_{k+1}$ then $\deg\|Q\alpha\|\ge-d_{k+1}$. If $N=d_k$ ($k\ge1$), then every $Q\ne0$ with $\deg Q<d_k$ has
+$\deg\|Q\alpha\|\ge-d_k>-N-1$, so $H_N\ne0$. If $d_k<N<d_{k+1}$, take $Q=Q_k$: then $\deg Q_k=d_k<N$ and
+$\deg\|Q_k\alpha\|=-d_{k+1}\le-N-1$, so $H_N=0$.
+\end{proof}
+
+With $s_i=a_{i-1}$, the $H_N$ of Lemma~\ref{lem:dict} is exactly $\det(a_{i+j})_{0\le i,j<N}$. By
+Lemmas~\ref{lem:4} and~\ref{lem:dict}, $h_N=1$ if and only if $N\in D=\{d_0,d_1,d_2,\dots\}$; here $d_0=0$ and
+$d_1=1$.
+
+\begin{lemma}\label{lem:gap}
+Let $h:\mathbb{N}\to\{0,1\}$ be $b$-automatic, with infinitely many $1$'s and with arbitrarily long runs of $0$'s.
+Then there is an integer $a\ge1$ such that $h$ vanishes on the whole block $[ab^m,(a+1)b^m)$ for infinitely many
+$m$.
+\end{lemma}
+\begin{proof}
+Take a finite automaton with output computing $h(n)$ from the base-$b$ digits of $n$, most significant digit first,
+and insensitive to leading zeros. Since $h$ has infinitely many $1$'s, runs of $0$'s starting below any fixed bound
+have bounded length; so there are arbitrarily long runs of $0$'s starting beyond any bound. Hence for every $m$
+some run of $0$'s contains a block $[a_mb^m,(a_m+1)b^m)$ with $a_m\ge1$. The integers in this block are those with
+digit strings $\mathrm{rep}(a_m)\,v$, $|v|=m$. Let $z_m$ be the state reached on $\mathrm{rep}(a_m)$. Some state $z$
+equals $z_m$ for infinitely many $m$; fix one such $a=a_{m_0}$. For each of those $m$, reading $\mathrm{rep}(a)\,v$
+($|v|=m$) ends in the same state as reading $\mathrm{rep}(a_m)\,v$, which has output $0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+$(a_n)$ is $3$-automatic by Lemma~\ref{lem:0auto}. Suppose that $(h_N)$ is $b$-automatic. The set $D$ is infinite,
+and by Lemma~\ref{lem:5}(a) the gaps $d_{k+1}-d_k=\deg c_{k+1}$ are unbounded, so $(h_N)$ has arbitrarily long runs
+of $0$'s. By Lemma~\ref{lem:gap} there is $a\ge1$ such that for infinitely many $m$ no element of $D$ lies in
+$[ab^m,(a+1)b^m)$. Take such an $m$ large, and let $d_k$ be the largest element of $D$ below $ab^m$. Then $d_k\ge1$
+and $d_{k+1}\ge(a+1)b^m$, so the gap $g=d_{k+1}-d_k$ exceeds $b^m$. By Lemma~\ref{lem:5}(b),
+$g^2\le2d_k-1<2ab^m$. Hence $b^{2m}<2ab^m$, that is, $b^m<2a$, which is impossible for large $m$.
+\end{proof}
+
+\section{The number wall (Corollary A)}\label{sec:wall}
+
+In \cite{GR} the number wall of $S=(s_n)$ has entries $W_{m,n}=\det(s_{n+i-j})_{0\le i,j\le m}$ (Definition~2.2;
+the transpose has the same determinant). For the one-sided sequence $a$, take $n=m$: the matrix $(a_{m+i-j})$ uses
+only $a_0,\dots,a_{2m}$, and reversing the order of its columns gives $(a_{i+j})_{0\le i,j\le m}$. Hence
+$W_{m,m}=\pm H_{m+1}$. This does not depend on how $a$ is extended to negative indices. If instead one indexes the
+sequence from $1$, as in the Laurent series of \cite{GR} ($s_i=a_{i-1}$ for $i\ge1$, with any value $s_0$), the same
+determinant is $W_{m,m+1}(s)$, on the diagonal $n=m+1$; and $\mathrm{Pmap}(x)_{m,m+1}=x_{2m+1,0}$ again lies in the
+first column, so the argument below is unchanged.
+
+\begin{proof}[Proof of Corollary~A]
+It suffices to show that if the wall is a two-dimensional automatic sequence, then the edge sequence
+$m\mapsto W_{m,m}$ is automatic in some base; then so is $m\mapsto h_{m+1}$, hence $(h_N)$, contradicting
+Theorem~\ref{thm:main}, which excludes \emph{every} base. We use the facts \cite[Thms.~2.3, 2.6, 2.7]{AS92} (also in
+\cite{ASbook}) that for $k\ge2$ the $k$-automatic sequences are closed under shifts, under $u\mapsto(u_{an+b})$ and
+under interleaving, hence under $u\mapsto(u_{\lfloor(an+b)/c\rfloor})$ ($a\ge1$, $b\ge0$, $c\ge1$) and under pairing
+with periodic sequences. We treat three readings of ``two-dimensional automatic''.
+
+\emph{(i) The format of \cite[\S3.2]{GR}.} There a number wall is automatic when $W=\mathrm{Pmap}(\tau(\mathcal T))$,
+where $\mathcal T$ is a fixed point of a uniform two-dimensional $[k,l]$-morphism (here $k,l\ge2$, as is needed for
+the fixed point to fill $\mathbb{N}^2$), $\tau$ is a $[k',l']$-coding, and
+$\mathrm{Pmap}(x)_{m,n}=x_{m+n,\lfloor(n-m)/2\rfloor}$ for $n\ge|m|$ (Definition~3.9). On the edge $n=m$ this reads
+$W_{m,m}=\tau(\mathcal T)_{2m,0}$. If $\varphi$ is the $[k,l]$-morphism then
+$\mathcal T_{ki+r,0}=\varphi(\mathcal T_{i,0})_{r,0}$ ($0\le r<k$), so the column $i\mapsto\mathcal T_{i,0}$ is
+$k$-automatic. And $\tau(\mathcal T)_{2m,0}$ depends only on $\mathcal T_{\lfloor 2m/k'\rfloor,0}$ and on
+$2m\bmod k'$. Hence $m\mapsto W_{m,m}$ is $k$-automatic.
+
+\emph{(ii) The tile description (Figure~5 of \cite{GR}).} The wall is cut into tiles of a fixed shape forming a
+two-dimensional array $(T_{i,j})$, and the conjecture asserts that this array is $k$-automatic (Section~4 of
+\cite{GR}: ``for any $k$-automatic sequence $S'$, it is expected that $W_p(S')$ is a two-dimensional $k$-automatic
+sequence in the sense of Figure~5''). In Figure~5 the tiles of the first column $T_{i,1}$ run along the edge $n=m$ of
+the cone. Since every tile has the same size and the tiles are placed periodically, $W_{m,m}$ is obtained from
+$T_{\lfloor(am+b)/c\rfloor,1}$ by a rule depending also on $m$ modulo a fixed period. So again $m\mapsto W_{m,m}$ is
+$k$-automatic. (The paper draws a different, still periodic, tile placement when $k$ is odd and the coded words have
+odd length, as can happen for $k=3$; it gives no formulas for that case, and the argument uses only that the edge is
+read periodically from the first column.)
+
+\emph{(iii) Plain two-dimensional $k$-automatic arrays} indexed directly by $(m,n)$, with equal bases (on the region
+$0\le m\le n$, padded arbitrarily elsewhere): the restriction to the line $n=m$ is $k$-automatic.
+
+In all three readings the number wall over $\F$ of the $3$-automatic sequence $(a_n)$ is not automatic.
+\end{proof}
+
+\begin{remark}
+Here $k=3$ is odd, and for odd $k$ the original paper only draws its tile layout. The 2025 restatement \cite{R25},
+co-authored by Robertson, indexes the wall directly by $(m,n)$, and its Theorem~5.2 offers, as evidence for the
+conjecture, a $[p,p]$-substitution in exactly this format for odd primes $p$ (including $3$). That format is
+reading (iii), which is among the machine-checked statements.
+\end{remark}
+
+\section{A strong form: no pair of bases works}\label{sec:strong}
+
+Some later restatements do not fix the bases. For example, the notion of two-dimensional automatic array in
+\cite[Conj.~1.7]{R25}
+allows a substitution by $d\times k$ rectangles, $d,k\ge2$, followed by a coding, and its Theorem~5.2 treats the wall
+of the zero-extended one-sided sequence on the quadrant $m,n\ge0$. The cone $0\le m\le n$ lies in that quadrant, and
+its entries do not depend on how the sequence is extended.
+
+An array is \emph{$[k,l]$-automatic} if a finite automaton reads the base-$k$ digits of $m$ and the base-$l$ digits
+of $n$ in parallel, most significant first, the shorter string padded with leading zeros, and outputs the entry at
+$(m,n)$. We may assume that extra leading $(0,0)$ letters do not change the state.
+
+\begin{theorem}\label{thm:Aplus}
+For all integers $k,l\ge2$ there is no $[k,l]$-automatic array $Z'$ on $\mathbb{N}^2$ which agrees on the cone
+$0\le m\le n$ with the zero pattern $Z(m,n)=[W_{m,n}\ne0]$.
+\end{theorem}
+
+Here $Z'$ is arbitrary outside the cone; the automaton is not asked to recognise the cone.
+
+The following lemma shows that Theorem~\ref{thm:Aplus} covers every coding of a fixed point of a uniform
+$[k,l]$-substitution.
+
+\begin{lemma}[codings]\label{lem:coding}
+Let $\mathcal T$ be a fixed point of a uniform $[k,l]$-substitution $\varphi$ ($k,l\ge2$, $\mathcal T_{0,0}=s_0$) and
+let $U_{k'i+r,\,l'j+t}=\tau(\mathcal T_{i,j})_{r,t}$ for a $[k',l']$-coding $\tau$ (any $k',l'\ge1$). Then $U$ is
+$[k,l]$-automatic.
+\end{lemma}
+\begin{proof}
+Use states $(\sigma,r,t)$, starting at $(s_0,0,0)$. On input $(x,y)$ write $rk+x=k'x'+r_{\rm new}$ and
+$tl+y=l'y'+t_{\rm new}$. Since $r\le k'-1$ we have $rk+x\le kk'-1$, so $x'<k$; similarly $y'<l$. Move to
+$(\varphi(\sigma)_{x',y'},r_{\rm new},t_{\rm new})$, and output $\tau(\sigma)_{r,t}$. The digit streams $x',y'$ spell
+$\lfloor m/k'\rfloor$ and $\lfloor n/l'\rfloor$ with the same length as the input, and at the end
+$r=m\bmod k'$, $t=n\bmod l'$.
+\end{proof}
+
+We use the following standard closure facts, valid also when $k\ne l$: sets and arrays recognised in this way are
+closed under Boolean operations; under adding the condition ``$n\in X$'' for an $l$-recognisable set $X$; under
+bounded quantification ``for all $m'<m$'' with $n$ fixed ($m'$ and $m$ are both read in base $k$, and $m'$ has no more
+digits than $m$); and the projection of a recognised set of pairs to either coordinate is recognisable in the
+corresponding base (after a left quotient by $0^*$).
+
+\begin{lemma}[top row]\label{lem:top}
+Let $M\ge2$ be even, $s=(3^M+1)/2$ and $n_M=2\cdot3^M-1$. Then $a_j=0$ for $n_M-s+1\le j\le n_M$, while
+$a_{n_M-s}\ne0$ and $a_{n_M+1}\ne0$. Consequently $W_{m,n_M}=0$ for $0\le m<s$ and $W_{s,n_M}\ne0$ (and $s\le n_M$,
+so all these entries lie in the cone).
+\end{lemma}
+\begin{proof}
+We have $a_{2\mu}\ne0$ if and only if the base-$3$ digits of $\mu$, with $\mu_{-1}:=1$, satisfy
+$\mu_{i-1}+\mu_i\le2$ for all $i$ (proof of Lemma~\ref{lem:0auto}); odd-indexed terms vanish. The largest such $\mu$
+below $3^M$ has digits $2$ in positions $M-1,M-3,\dots,1$ and $0$ elsewhere (greedy from the top; $M$ even), that is,
+$\mu^*=3(3^M-1)/4$; the next one is $3^M$. So $a_{2\mu^*}\ne0$, $a_{2\cdot3^M}\ne0$ and $a_j=0$ strictly between: a
+run of length $2\cdot3^M-2\mu^*-1=s$ ending at $n_M$.
+
+Now $W_{m,n}=\det(a_{n+i-j})_{0\le i,j\le m}$; put $n=n_M$. For $m<s$ the first row $(a_n,a_{n-1},\dots,a_{n-m})$ is
+zero. For $m=s$, every entry on or above the diagonal is $a_{n-(j-i)}$ with $0\le j-i\le s$, hence zero except the
+corner $(i,j)=(0,s)$, which is $a_{n-s}\ne0$; and every subdiagonal entry is $a_{n+1}$. Expanding along row $0$, the
+remaining minor is lower triangular with diagonal $a_{n+1}$. So $W_{s,n}=(-1)^s\,a_{n-s}\,a_{n+1}^{\,s}\ne0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:Aplus}]
+Suppose such a $Z'$ exists.
+
+(1) \emph{$l$ is a power of $3$.} Row $0$ of $Z'$ is the indicator of $\{n:a_n\ne0\}$ (row $0$ lies in the cone). It
+is $l$-automatic and $3$-automatic, and it is not ultimately periodic (infinitely many $1$'s and, by
+Lemma~\ref{lem:top}, arbitrarily long runs of $0$'s). By Cobham's theorem, $l$ and $3$ are multiplicatively
+dependent, so $l$ is a power of $3$.
+
+(2) Let $X=\{n_M: M\ge2\text{ even}\}$. It is $3$-recognisable, hence $l$-recognisable by (1). Let
+\[
+G=\{(m,n): n\in X,\ Z'(m,n)=1,\ \text{and } Z'(m',n)=0 \text{ for all } m'<m\}.
+\]
+By the closure facts $G$ is recognised, and by Lemma~\ref{lem:top},
+$G=\{((3^M+1)/2,\;2\cdot3^M-1): M\ge2\text{ even}\}$.
+
+(3) \emph{$k$ is a power of $3$.} The projection of $G$ to $m$ is $\{(3^M+1)/2: M\ge2\text{ even}\}$. It is
+$k$-recognisable and $3$-recognisable, and not ultimately periodic, so by Cobham's theorem $k$ is a power of $3$.
+
+(4) \emph{$k=l$.} Write $k=3^i$, $l=3^j$. The set $G$ is the graph of a bijection between two infinite sets, with
+$n=4m-3$. Suppose $i<j$. For $(m,n)\in G$, the base-$k$ string of $m$ has about $M/i$ digits and the base-$l$ string
+of $n$ about $M/j$, so for large $M$ the word for $(m,n)$ begins with more than $P+1$ letters of the form
+(digit of $m$, $0$), where $P$ is the number of states of an automaton for $G$, and the first letter has a nonzero
+digit of $m$. By the pumping lemma applied to letters $2,\dots,P+1$, there is a nonempty factor in this block that
+can be repeated. The new word encodes $(m',n)$ with the \emph{same} $n$ (only leading zeros were added to its track)
+and a longer, hence larger, $m'$. So $(m,n),(m',n)\in G$ with $m\ne m'$, a contradiction. The case $i>j$ is symmetric
+(pump the leading digits of $n$). So $k=l$.
+
+(5) Now $k=l=3^i$. The restriction of a $[k,k]$-automatic array to the diagonal is $k$-automatic, and the diagonal
+lies in the cone. So $N\mapsto[H_N\ne0]$ ($=Z'(N-1,N-1)$ for $N\ge1$) is $k$-automatic, contradicting
+Theorem~\ref{thm:main}.
+\end{proof}
+
+Apart from the standard closure facts above \cite{ASbook}, Cobham's theorem \cite{Cob} is the only outside input
+here beyond Theorem~\ref{thm:main}.
+
+\section{Hankel determinants over the integers (Corollary B)}
+
+\begin{proof}[Proof of Corollary~B]
+We have $\Delta_N\equiv H_N\pmod 3$. If an integer sequence is $k$-regular then its reduction modulo any $M\ge2$ is
+$k$-automatic \cite[Cor.~2.4]{AS92}. If $(\Delta_N)$ were $3$-regular, then $(\Delta_N\bmod 3)$ would be $3$-automatic, and so would $(h_N)$. If $(\Delta_N\bmod k)$ were
+$3$-automatic with $3\mid k$, reducing modulo $3$ gives the same conclusion. Both contradict Theorem~\ref{thm:main}.
+The same argument works for every base $b\ge2$: $(\Delta_N)$ is not $b$-regular for any $b$, and
+$(\Delta_N\bmod M)$ is not $b$-automatic when $3\mid M$.
+\end{proof}
+
+The question of \cite{AHN} asks for ``$d$-regular \emph{or}, once reduced modulo some $k$, $d$-automatic''. For this
+example we answer the regularity part negatively, and the modular part only when $3\mid k$. Nothing is shown for $k$
+prime to $3$. Such a statement cannot hold for every integer lift of $(a_n)$: replacing the values $1$ by $4$ gives a
+$3$-automatic sequence congruent to $(a_n)$ modulo $3$ whose determinants $\Delta_N$, $N\ge1$, are all even.
+
+\section{Verification}
+
+\subsection*{Machine-checked statements (Lean 4 with Mathlib v4.36.0)}
+\sloppy
+The Lean sources are in the \texttt{lean/} folder of the repository that contains this paper
+(\url{https://github.com/ThePeeps191/math}, folder \texttt{garrett-robertson-number-walls}). They use no
+\texttt{sorry}, no \texttt{native\_decide} and no added axioms; the only axioms reported are \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. Two further files, written separately from the formalisation,
+restate Theorem~\ref{thm:main} and Corollary~A. \emph{Covered:} Theorem~\ref{thm:main} ($3$-automaticity, and
+non-$b$-automaticity of the zero pattern for every $b\ge2$); $W_{m,m}=\pm H_{m+1}$; Corollary~A in the form of
+Definitions 3.8 and 3.9 of \cite{GR} (all $k,l\ge2$, all codings), also with the series indexed from $1$;
+Corollary~A for standard two-dimensional $k$-automatic arrays (equal bases); and the modular part of Corollary~B
+(every base $b\ge2$ and every modulus divisible by $3$). \emph{Not covered:} Theorem~\ref{thm:Aplus} (which also
+uses Cobham's theorem); reading (ii) of Corollary~A (the pictorial tile description, for which \cite{GR} gives no
+formulas in the odd case); and the non-regularity part of Corollary~B, for any base (which needs the reduction
+theorem of \cite{AS92}). Lean cannot check that the formal definitions match the prose of \cite{GR}; that rests on
+judgement.
+
+\fussy
+\subsection*{Other checks}
+These were carried out by separate AI agents that were given the written proof but not the author's working notes.
+One reviewed the logic of Theorem~\ref{thm:main} and Corollaries~A and~B and asked for corrections, which were made;
+the corrected text was not re-reviewed by it. One tried to falsify the result computationally; among other checks it
+computed $H_N$ by elimination for $N\le 6000$, ran the Berlekamp--Massey algorithm on $2{,}004{,}384$ terms, and
+compared $481{,}601$ wall entries, finding no discrepancy. A third reviewed an earlier version of
+Section~\ref{sec:strong} and found one step invalid. The argument given here includes its fixes and was not
+re-reviewed by that agent.
+
+\appendix
+\section{An explicit $3$-automaton for $(a_n)$}
+This is not needed for the proof. Read the base-$3$ digits of $n$ \emph{least} significant first, starting in state
+$q_0$; $a_n$ is the output of the final state. Extra leading zeros do not change the output.
+
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+state & output & digit $0$ & digit $1$ & digit $2$\\
+\midrule
+$q_0$ & $1$ & $q_1$ & $q_2$ & $q_0$\\
+$q_1$ & $1$ & $q_1$ & $q_3$ & $q_4$\\
+$q_2$ & $0$ & $q_2$ & $q_2$ & $q_2$\\
+$q_3$ & $0$ & $q_2$ & $q_1$ & $q_2$\\
+$q_4$ & $2$ & $q_5$ & $q_2$ & $q_4$\\
+$q_5$ & $2$ & $q_5$ & $q_6$ & $q_0$\\
+$q_6$ & $0$ & $q_2$ & $q_5$ & $q_2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+It was checked against \eqref{eq:a} for all $n<3^{18}$ by one of the agents (which also reported a proof for all $n$
+by a product construction with an automaton read off the digit formula), and rechecked for all $n<3^{13}$ by the script \texttt{checks/main/check\_dfa.py}. A
+caution for experiments: with $b=3$, finite data can make $(h_N)$ look $3$-automatic, because telling elements of
+the $3$-kernel apart requires prefixes of length of order $3^e$ at depth $e$. The proof above shows that it is not.
+
+\begin{thebibliography}{99}
+\bibitem{AHN} J.-P. Allouche, G.-N. Han and H. Niederreiter, \emph{Perfect linear complexity profile and Apwenian
+sequences}, Finite Fields Appl. \textbf{68} (2020), 101761; arXiv:2008.12160.
+\bibitem{AS92} J.-P. Allouche and J. Shallit, \emph{The ring of $k$-regular sequences}, Theoret. Comput. Sci.
+\textbf{98} (1992), 163--197.
+\bibitem{ASbook} J.-P. Allouche and J. Shallit, \emph{Automatic Sequences}, Cambridge University Press, 2003.
+\bibitem{BR} M. W. Buck and D. P. Robbins, \emph{The continued fraction expansion of an algebraic power series
+satisfying a quartic equation}, J. Number Theory \textbf{50} (1995), 335--344.
+\bibitem{CKMR} G. Christol, T. Kamae, M. Mend\`es France and G. Rauzy, \emph{Suites alg\'ebriques, automates et
+substitutions}, Bull. Soc. Math. France (1980), 401--419, doi:10.24033/bsmf.1926.
+\bibitem{Cob} A. Cobham, \emph{On the base-dependence of sets of numbers recognizable by finite automata}, Math.
+Systems Theory \textbf{3} (1969), 186--192.
+\bibitem{Eil} S. Eilenberg, \emph{Automata, Languages, and Machines}, Vol.~A, 1974.
+\bibitem{GR} S. Garrett and S. Robertson, \emph{Counterexamples to the $p(t)$-adic Littlewood conjecture over small
+finite fields}, arXiv:2405.14454v2; Math. Comp. \textbf{95} (2026), no.~360, 1961--1986,
+doi:10.1090/mcom/4104.
+\bibitem{Las97} A. Lasjaunias, \emph{Diophantine approximation and continued fraction expansions of algebraic power
+series in positive characteristic}, J. Number Theory \textbf{65} (1997), 206--225.
+\bibitem{LasN} A. Lasjaunias, \emph{Continued fractions}, arXiv:1711.11276.
+\bibitem{LY} A. Lasjaunias and J.-Y. Yao, \emph{Hyperquadratic continued fractions and automatic sequences},
+arXiv:1509.09075.
+\bibitem{MR} W. H. Mills and D. P. Robbins, \emph{Continued fractions for certain algebraic power series}, J. Number
+Theory \textbf{23} (1986), 388--404.
+\bibitem{P2503} E. Nesharim, U. Shapira and N. Soffer Aranov, \emph{Escape of mass of the Thue--Morse sequence},
+arXiv:2503.18749.
+\bibitem{P2509} F. Adiceam and D. Badziahin, \emph{On the $P(t)$-adic Littlewood conjecture in characteristics
+$\ell\equiv3\pmod 4$}, arXiv:2509.12826.
+\bibitem{R25} S. Robertson and N. Soffer Aranov, \emph{Fractals emerging from the Toeplitz determinants of the
+$p$-Cantor sequence}, arXiv:2510.19449.
+\bibitem{SP} J.-C. Schlage-Puchta, J. Integer Seq. \textbf{6} (2003), Article 03.3.8.
+\end{thebibliography}
+
+\end{document}

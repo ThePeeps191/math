@@ -1,0 +1,14 @@
+BM on 201468 terms done in 0.2s; final L=100730
+BM: distinct nonzero values of linear complexity <= 100000: 14928 ; |D cap [1,100000]| = 14928 ; mismatches (value AND jump position): 0
+  BM connection polynomial at L=1 equals reversed monic q_1: OK
+  BM connection polynomial at L=4 equals reversed monic q_2: OK
+  BM connection polynomial at L=13 equals reversed monic q_3: OK
+  BM connection polynomial at L=40 equals reversed monic q_4: OK
+  BM connection polynomial at L=121 equals reversed monic q_5: OK
+  BM connection polynomial at L=364 equals reversed monic q_6: OK
+  BM connection polynomial at L=1093 equals reversed monic q_7: OK
+  BM connection polynomial at L=3280 equals reversed monic q_8: OK
+  BM connection polynomial at L=9841 equals reversed monic q_9: OK
+  BM connection polynomial at L=29524 equals reversed monic q_10: OK
+  BM connection polynomial at L=88573 equals reversed monic q_11: OK
+direct CF of alpha from series (202000 terms): compared 14928 partial quotients (all with d_k<=100000, last d_k=99974) with Omega, exact coefficient+degree; mismatches=0, non-monomial quotients=0 (0.0s)
